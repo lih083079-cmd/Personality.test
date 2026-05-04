@@ -1,0 +1,206 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+#lj{font-family:'Noto Sans SC',sans-serif;background:#07091a;color:#c8cee8;min-height:620px;position:relative;overflow:hidden;border-radius:16px}
+#star-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.scr{position:relative;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;min-height:620px;padding:40px 28px;text-align:center}
+.scr.on{display:flex}
+.sf{font-family:'Noto Serif SC',serif}
+
+/* Welcome */
+.w-sub{font-size:11px;letter-spacing:5px;color:#2e3870;margin-bottom:14px}
+.w-title{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:300;color:#e0e4ff;letter-spacing:5px;line-height:1.6;margin-bottom:20px}
+.w-poem{font-family:'Noto Serif SC',serif;font-size:12px;color:#3a4268;line-height:2.2;margin-bottom:36px}
+.btn{background:transparent;border:1px solid #2a3468;color:#606898;font-family:'Noto Serif SC',serif;font-size:13px;letter-spacing:3px;padding:11px 38px;border-radius:40px;cursor:pointer;transition:all .3s}
+.btn:hover{border-color:#5060a8;color:#90a0d8;background:rgba(60,80,180,.08)}
+
+/* Chapter */
+.ch-icon{font-size:34px;margin-bottom:14px}
+.ch-name{font-family:'Noto Serif SC',serif;font-size:20px;color:#c8d0f0;letter-spacing:4px;margin-bottom:10px}
+.ch-desc{font-family:'Noto Serif SC',serif;font-size:12px;color:#3a4470;line-height:2;max-width:280px;margin-bottom:28px}
+
+/* Quiz */
+#quiz-scr{justify-content:flex-start;padding-top:28px;overflow-y:auto;max-height:620px}
+.prog-bar{width:100%;max-width:500px;height:2px;background:#10142a;border-radius:2px;margin-bottom:6px}
+.prog-fill{height:2px;background:linear-gradient(90deg,#2a3fa0,#6080e0);border-radius:2px;transition:width .5s}
+.prog-info{display:flex;justify-content:space-between;width:100%;max-width:500px;margin-bottom:24px}
+.prog-ch{font-size:10px;letter-spacing:3px;color:#2e3860}
+.prog-num{font-size:10px;color:#2a3060}
+.q-wrap{width:100%;max-width:500px}
+.q-text{font-family:'Noto Serif SC',serif;font-size:15px;color:#c0c8e8;line-height:1.9;margin-bottom:28px;text-align:center}
+.options-list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;width:100%}
+.opt-card{background:rgba(16,20,44,.7);border:1px solid #181e3a;border-radius:12px;padding:14px 16px;text-align:left;transition:border-color .3s}
+.opt-card:hover{border-color:#2a3468}
+.opt-label{font-family:'Noto Serif SC',serif;font-size:13px;color:#7888b8;line-height:1.7;margin-bottom:10px}
+.opt-slider-row{display:flex;align-items:center;gap:10px}
+.opt-slider-labels{display:flex;justify-content:space-between;font-size:10px;color:#2a3058;margin-bottom:6px}
+.opt-range{width:100%;-webkit-appearance:none;height:2px;border-radius:2px;outline:none;cursor:pointer;background:linear-gradient(90deg,#3a4fa0 var(--v,0%),#181e38 var(--v,0%))}
+.opt-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#5060b0;border:2px solid #07091a;box-shadow:0 0 6px rgba(70,90,200,.4)}
+.opt-val{font-size:11px;color:#3a4878;min-width:52px;text-align:right;font-family:'Noto Serif SC',serif;white-space:nowrap}
+.btn-next{margin-top:4px}
+
+/* Loading */
+#load-scr{background:#07091a}
+.load-star{width:54px;height:54px;margin-bottom:22px;animation:spin 3s linear infinite}
+.load-txt{font-family:'Noto Serif SC',serif;font-size:13px;color:#2e3870;letter-spacing:3px;animation:pulse 2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* Result */
+#res-scr{justify-content:flex-start;padding:36px 20px;overflow-y:auto;max-height:620px}
+.rv{opacity:0;transform:translateY(18px);transition:all .7s ease}
+.rv.show{opacity:1;transform:translateY(0)}
+.totem-wrap{position:relative;width:200px;height:200px;margin:0 auto 20px}
+.r-name{font-family:'Noto Serif SC',serif;font-size:26px;color:#d0d8ff;letter-spacing:6px;margin-bottom:6px}
+.r-tag{font-family:'Noto Serif SC',serif;font-size:12px;color:#404878;letter-spacing:2px;margin-bottom:24px;line-height:1.9}
+.rsec{width:100%;max-width:480px;margin-bottom:22px;text-align:left}
+.rsec-title{font-size:10px;letter-spacing:3px;color:#2a3468;margin-bottom:10px;border-bottom:1px solid #10142a;padding-bottom:7px}
+.ablock{background:rgba(14,18,40,.7);border:1px solid #141830;border-radius:10px;padding:14px;margin-bottom:8px}
+.alabel{font-size:10px;color:#3a4478;letter-spacing:2px;margin-bottom:5px}
+.atext{font-family:'Noto Serif SC',serif;font-size:12px;color:#6878a0;line-height:1.9}
+.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rel-card{background:rgba(14,18,40,.6);border:1px solid #141830;border-radius:9px;padding:10px;text-align:center}
+.rel-type{font-size:9px;letter-spacing:2px;color:#2e3868;margin-bottom:3px}
+.rel-name{font-family:'Noto Serif SC',serif;font-size:13px;color:#6070a8;letter-spacing:2px}
+.env-tags{display:flex;flex-wrap:wrap;gap:7px}
+.env-tag{background:rgba(30,40,90,.3);border:1px solid #182048;border-radius:20px;padding:5px 13px;font-size:11px;color:#4a5888;letter-spacing:1px}
+.letter-box{background:rgba(12,15,36,.8);border:1px solid #181e44;border-radius:12px;padding:18px 20px;font-family:'Noto Serif SC',serif;font-size:12px;color:#5868a0;line-height:2.2;position:relative}
+.letter-box::before{content:'"';font-size:36px;color:#181e40;position:absolute;top:6px;left:14px;font-family:serif;line-height:1}
+.share-row{display:flex;gap:10px;margin-top:6px;justify-content:center;flex-wrap:wrap}
+.btn-share{background:rgba(30,50,140,.2);border:1px solid #202e68;color:#505890;font-size:11px;letter-spacing:2px;padding:9px 22px;border-radius:40px;cursor:pointer;transition:all .3s;font-family:'Noto Serif SC',serif}
+.btn-share:hover{background:rgba(50,80,200,.25);color:#8090d0}
+.btn-retry{background:transparent;border:1px solid #181e38;color:#303660;font-size:10px;letter-spacing:2px;padding:7px 22px;border-radius:40px;cursor:pointer;font-family:'Noto Serif SC',serif;margin-top:10px}
+.btn-retry:hover{color:#5060a0;border-color:#282e58}
+</style>
+
+<div id="lj">
+<canvas id="star-bg"></canvas>
+
+<!-- Welcome -->
+<div class="scr on" id="wel-scr">
+  <div class="w-sub sf">灵 境 图 谱</div>
+  <div class="w-title">你是哪一颗<br>还未命名的星</div>
+  <div class="w-poem">
+    有些人，是住在深海的河<br>
+    有些人，是某个傍晚窗台上的光<br>
+    而你，也许是某种<br>还没有名字的存在
+  </div>
+  <div style="font-size:11px;color:#242848;letter-spacing:2px;margin-bottom:28px">28题 · 约12分钟 · 每题多维作答</div>
+  <button class="btn" onclick="startTest()">开始探索 →</button>
+</div>
+
+<!-- Chapter Intro -->
+<div class="scr" id="ch-scr">
+  <div class="ch-icon" id="ch-icon">🌑</div>
+  <div class="ch-name sf" id="ch-name">关于孤独</div>
+  <div class="ch-desc sf" id="ch-desc">当四周安静下来，你内心升起的是什么？</div>
+  <button class="btn" onclick="startChapter()">轻轻走进 →</button>
+</div>
+
+<!-- Quiz -->
+<div class="scr" id="quiz-scr">
+  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="prog-info">
+    <span class="prog-ch sf" id="prog-ch"></span>
+    <span class="prog-num" id="prog-num"></span>
+  </div>
+  <div class="q-wrap">
+    <div class="q-text sf" id="q-text"></div>
+    <div class="options-list" id="opts-list"></div>
+    <button class="btn btn-next" onclick="nextQ()">继续 →</button>
+  </div>
+</div>
+
+<!-- Loading -->
+<div class="scr" id="load-scr">
+  <svg class="load-star" viewBox="0 0 60 60"><polygon points="30,2 36,22 58,22 41,35 47,56 30,43 13,56 19,35 2,22 24,22" fill="none" stroke="#1e2860" stroke-width="1.5"/><polygon points="30,10 34,22 48,22 37,30 41,43 30,35 19,43 23,30 12,22 26,22" fill="#0e1238" stroke="#2a3878" stroke-width="0.5"/></svg>
+  <div class="load-txt sf" id="load-msg">星图正在浮现……</div>
+</div>
+
+<!-- Result -->
+<div class="scr" id="res-scr">
+  <div class="rv" id="rv1">
+    <div style="font-size:10px;letter-spacing:4px;color:#1e2650;margin-bottom:14px">你的星象图腾</div>
+    <div class="totem-wrap"><canvas id="totem-c" width="200" height="200"></canvas></div>
+    <div class="r-name sf" id="r-name">暗 星</div>
+    <div class="r-tag sf" id="r-tag">你是自己宇宙里最深处的引力</div>
+  </div>
+  <div class="rsec rv" id="rv2" style="transition-delay:.25s">
+    <div class="rsec-title">五维感知图谱</div>
+    <div style="display:flex;justify-content:center"><canvas id="radar-c" width="300" height="260"></canvas></div>
+  </div>
+  <div class="rsec rv" id="rv3" style="transition-delay:.5s">
+    <div class="rsec-title">内心流动方式</div>
+    <div class="ablock"><div class="alabel">情绪运行</div><div class="atext sf" id="r-emo"></div></div>
+    <div class="ablock"><div class="alabel">边界感知</div><div class="atext sf" id="r-bnd"></div></div>
+    <div class="ablock"><div class="alabel">内驱特质</div><div class="atext sf" id="r-drv"></div></div>
+  </div>
+  <div class="rsec rv" id="rv4" style="transition-delay:.75s">
+    <div class="rsec-title">星象关系</div>
+    <div class="rel-grid" id="r-rels"></div>
+  </div>
+  <div class="rsec rv" id="rv5" style="transition-delay:.95s">
+    <div class="rsec-title">适合你的场域</div>
+    <div class="env-tags" id="r-envs"></div>
+  </div>
+  <div class="rsec rv" id="rv6" style="transition-delay:1.15s">
+    <div class="rsec-title">写给你的话</div>
+    <div class="letter-box sf" id="r-letter"></div>
+  </div>
+  <div class="rv" id="rv7" style="transition-delay:1.35s;margin-top:20px">
+    <div class="share-row">
+      <button class="btn-share" onclick="sendPrompt('我完成了灵境图谱测试，结果是「'+curRes.name+'」，请帮我深度解读这个人格的隐藏特质')">深度解读 ↗</button>
+      <button class="btn-share" onclick="sendPrompt('帮我生成一段适合发朋友圈的文案，关于灵境图谱人格测试结果「'+curRes.name+'」：'+curRes.tag)">生成分享文案 ↗</button>
+    </div>
+    <div><button class="btn-retry" onclick="restartTest()">重新探索</button></div>
+  </div>
+</div>
+</div>
+
+<script>
+// ── Data ────────────────────────────────────────────────────────────
+const CHAPTERS=[
+  {name:'关于孤独',icon:'🌑',desc:'当四周安静下来，你内心升起的是什么？'},
+  {name:'关于关系',icon:'🌊',desc:'有些人靠近，有些人离开——你是岸，还是潮？'},
+  {name:'关于自我',icon:'🌿',desc:'镜子里，你最常看见的是谁？'},
+  {name:'关于行动',icon:'🔥',desc:'当世界向你发出召唤，你如何回应？'},
+  {name:'关于感知',icon:'✨',desc:'你用哪种感官，最深地触碰这个世界？'},
+];
+
+// Each question has: ch(chapter idx), dim(scoring dimension), text, opts([{label,lo,hi,dim,weight}])
+const QS=[
+  // ── 孤独 ──
+  {ch:0,text:'一个人走在夜里，路灯把你的影子拉得很长。\n此刻，你的内心更接近……',
+   opts:[
+    {l:'感到一种辽阔，像世界暂时只属于自己',lo:'偶尔如此',hi:'就是这样',dim:'lonely',w:1},
+    {l:'有点空洞，想给谁发一条消息',lo:'几乎不会',hi:'常常如此',dim:'relation',w:-1},
+    {l:'开始在脑子里整理今天发生的事',lo:'不太会',hi:'控制不住',dim:'self',w:1},
+  ]},
+  {ch:0,text:'雨天的下午，你一个人在家，什么都不用做。\n你会……',
+   opts:[
+    {l:'享受这种悄然，感到被充电',lo:'很难做到',hi:'简直是福气',dim:'lonely',w:1},
+    {l:'开始想找人说话，哪怕随便聊聊',lo:'不太需要',hi:'忍不住',dim:'relation',w:-1},
+    {l:'拿出一件放了很久的事开始做',lo:'不太会',hi:'自然而然',dim:'drive',w:1},
+  ]},
+  {ch:0,text:'当一段关系突然安静下来，对方不再回消息。\n你更多感到的是……',
+   opts:[
+    {l:'焦虑，反复看已发出的消息找原因',lo:'几乎不会',hi:'非常像我',dim:'relation',w:-1},
+    {l:'给彼此留空间，也许只是都很忙',lo:'说服不了自己',hi:'真的这样想',dim:'lonely',w:1},
+    {l:'开始检讨自己是否说错了什么',lo:'不会这样',hi:'总是如此',dim:'self',w:-1},
+  ]},
+  {ch:0,text:'深夜，你突然想起一个很久没联系的人。\n你……',
+   opts:[
+    {l:'发一条消息，哪怕没有下文',lo:'不太会',hi:'会的',dim:'relation',w:1},
+    {l:'把这份想念放在心里，不打扰',lo:'做不到',hi:'习惯如此',dim:'lonely',w:1},
+    {l:'打开对话框又关掉，纠结很久',lo:'很少',hi:'经常',dim:'self',w:-1},
+  ]},
+  {ch:0,text:'你觉得自己的孤独，更多来自……',
+   opts:[
+    {l:'很难被人真正理解，说了也没用',lo:'偶尔这样想',hi:'深有同感',dim:'lonely',w:1},
+    {l:'太在意某些人，而他们不在意你',lo:'不太是',hi:'确实如此',dim:'relation',w:-1},
+    {l:'自己要求太高，难以满足',lo:'不太像我',hi:'就是我',dim:'self',w:-1},
+  ]},
+  {ch:0,text:'如果孤独是一扇门，你更多时候……',
+   opts:[
+    {l:'把它关上，独自待在里面',lo:'不太会',hi:'常常如此',dim:'lonely',
