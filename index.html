@@ -2,205 +2,585 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500&family=Noto+Sans+SC:wght@300;400&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
-#lj{font-family:'Noto Sans SC',sans-serif;background:#07091a;color:#c8cee8;min-height:620px;position:relative;overflow:hidden;border-radius:16px}
+#lj-app{
+  font-family:'Noto Sans SC',sans-serif;
+  background:#07091a;
+  color:#c8cee8;
+  min-height:600px;
+  position:relative;
+  overflow:hidden;
+  border-radius:16px;
+}
 #star-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.scr{position:relative;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;min-height:620px;padding:40px 28px;text-align:center}
-.scr.on{display:flex}
-.sf{font-family:'Noto Serif SC',serif}
-
+.screen{position:relative;z-index:1;display:none;flex-direction:column;align-items:center;justify-content:center;min-height:600px;padding:40px 32px;text-align:center}
+.screen.active{display:flex}
+.serif{font-family:'Noto Serif SC',serif}
 /* Welcome */
-.w-sub{font-size:11px;letter-spacing:5px;color:#2e3870;margin-bottom:14px}
-.w-title{font-family:'Noto Serif SC',serif;font-size:30px;font-weight:300;color:#e0e4ff;letter-spacing:5px;line-height:1.6;margin-bottom:20px}
-.w-poem{font-family:'Noto Serif SC',serif;font-size:12px;color:#3a4268;line-height:2.2;margin-bottom:36px}
-.btn{background:transparent;border:1px solid #2a3468;color:#606898;font-family:'Noto Serif SC',serif;font-size:13px;letter-spacing:3px;padding:11px 38px;border-radius:40px;cursor:pointer;transition:all .3s}
-.btn:hover{border-color:#5060a8;color:#90a0d8;background:rgba(60,80,180,.08)}
-
-/* Chapter */
-.ch-icon{font-size:34px;margin-bottom:14px}
-.ch-name{font-family:'Noto Serif SC',serif;font-size:20px;color:#c8d0f0;letter-spacing:4px;margin-bottom:10px}
-.ch-desc{font-family:'Noto Serif SC',serif;font-size:12px;color:#3a4470;line-height:2;max-width:280px;margin-bottom:28px}
-
+.welcome-title{font-family:'Noto Serif SC',serif;font-size:32px;font-weight:300;color:#e8ecff;letter-spacing:6px;margin-bottom:16px;line-height:1.5}
+.welcome-sub{font-size:14px;color:#7a82aa;letter-spacing:2px;margin-bottom:12px}
+.welcome-poem{font-family:'Noto Serif SC',serif;font-size:13px;color:#5a6288;line-height:2;margin-bottom:40px;max-width:320px}
+.btn-start{background:transparent;border:1px solid #3a4070;color:#a0aad0;font-family:'Noto Serif SC',serif;font-size:14px;letter-spacing:4px;padding:12px 40px;border-radius:40px;cursor:pointer;transition:all .4s}
+.btn-start:hover{border-color:#7080c0;color:#d0d8ff;background:rgba(80,100,200,.08)}
+/* Chapter intro */
+.chapter-icon{font-size:36px;margin-bottom:16px}
+.chapter-name{font-family:'Noto Serif SC',serif;font-size:22px;color:#d0d8ff;letter-spacing:4px;margin-bottom:10px}
+.chapter-desc{font-size:13px;color:#5a6288;line-height:2;max-width:280px;margin-bottom:32px}
+.btn-go{background:rgba(60,80,180,.15);border:1px solid #3a4878;color:#8090c8;font-size:13px;letter-spacing:3px;padding:10px 32px;border-radius:40px;cursor:pointer;transition:all .3s;font-family:'Noto Serif SC',serif}
+.btn-go:hover{background:rgba(80,110,220,.25);color:#b0c0f0;border-color:#5060a0}
 /* Quiz */
-#quiz-scr{justify-content:flex-start;padding-top:28px;overflow-y:auto;max-height:620px}
-.prog-bar{width:100%;max-width:500px;height:2px;background:#10142a;border-radius:2px;margin-bottom:6px}
-.prog-fill{height:2px;background:linear-gradient(90deg,#2a3fa0,#6080e0);border-radius:2px;transition:width .5s}
-.prog-info{display:flex;justify-content:space-between;width:100%;max-width:500px;margin-bottom:24px}
-.prog-ch{font-size:10px;letter-spacing:3px;color:#2e3860}
-.prog-num{font-size:10px;color:#2a3060}
-.q-wrap{width:100%;max-width:500px}
-.q-text{font-family:'Noto Serif SC',serif;font-size:15px;color:#c0c8e8;line-height:1.9;margin-bottom:28px;text-align:center}
-.options-list{display:flex;flex-direction:column;gap:14px;margin-bottom:28px;width:100%}
-.opt-card{background:rgba(16,20,44,.7);border:1px solid #181e3a;border-radius:12px;padding:14px 16px;text-align:left;transition:border-color .3s}
-.opt-card:hover{border-color:#2a3468}
-.opt-label{font-family:'Noto Serif SC',serif;font-size:13px;color:#7888b8;line-height:1.7;margin-bottom:10px}
-.opt-slider-row{display:flex;align-items:center;gap:10px}
-.opt-slider-labels{display:flex;justify-content:space-between;font-size:10px;color:#2a3058;margin-bottom:6px}
-.opt-range{width:100%;-webkit-appearance:none;height:2px;border-radius:2px;outline:none;cursor:pointer;background:linear-gradient(90deg,#3a4fa0 var(--v,0%),#181e38 var(--v,0%))}
-.opt-range::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#5060b0;border:2px solid #07091a;box-shadow:0 0 6px rgba(70,90,200,.4)}
-.opt-val{font-size:11px;color:#3a4878;min-width:52px;text-align:right;font-family:'Noto Serif SC',serif;white-space:nowrap}
-.btn-next{margin-top:4px}
-
+#quiz-screen{justify-content:flex-start;padding-top:32px}
+.progress-bar{width:100%;max-width:480px;height:2px;background:#151a30;border-radius:2px;margin-bottom:32px}
+.progress-fill{height:2px;background:linear-gradient(90deg,#3a4fa0,#7090e0);border-radius:2px;transition:width .5s ease}
+.q-chapter{font-size:11px;letter-spacing:3px;color:#3a4878;margin-bottom:8px;text-transform:uppercase}
+.q-number{font-size:11px;color:#2e3660;margin-bottom:20px;letter-spacing:1px}
+.q-text{font-family:'Noto Serif SC',serif;font-size:16px;color:#c8d0f0;line-height:1.9;max-width:460px;margin-bottom:36px;text-align:center}
+.slider-wrap{width:100%;max-width:420px;margin-bottom:12px}
+.slider-labels{display:flex;justify-content:space-between;font-size:11px;color:#3a4878;margin-bottom:10px}
+input[type=range]{width:100%;-webkit-appearance:none;height:3px;border-radius:2px;background:linear-gradient(90deg,#3a4fa0 var(--val,50%),#1a1e35 var(--val,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#6070c0;border:2px solid #0a0e1a;box-shadow:0 0 8px rgba(80,100,220,.5)}
+.slider-val{font-size:18px;color:#7080c0;font-family:'Noto Serif SC',serif;text-align:center;margin-bottom:32px;min-height:24px}
+.btn-next{background:transparent;border:1px solid #2a3060;color:#606890;font-size:12px;letter-spacing:3px;padding:10px 36px;border-radius:40px;cursor:pointer;transition:all .3s;font-family:'Noto Serif SC',serif}
+.btn-next:hover{border-color:#5060a8;color:#9090d0}
 /* Loading */
-#load-scr{background:#07091a}
-.load-star{width:54px;height:54px;margin-bottom:22px;animation:spin 3s linear infinite}
-.load-txt{font-family:'Noto Serif SC',serif;font-size:13px;color:#2e3870;letter-spacing:3px;animation:pulse 2s ease-in-out infinite}
+#loading-screen{background:#07091a}
+.loading-star{width:60px;height:60px;margin-bottom:24px;animation:spin 3s linear infinite}
+.loading-text{font-family:'Noto Serif SC',serif;font-size:14px;color:#3a4878;letter-spacing:3px;animation:pulse 2s ease-in-out infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
-
+@keyframes pulse{0%,100%{opacity:.4}50%{opacity:1}}
 /* Result */
-#res-scr{justify-content:flex-start;padding:36px 20px;overflow-y:auto;max-height:620px}
-.rv{opacity:0;transform:translateY(18px);transition:all .7s ease}
-.rv.show{opacity:1;transform:translateY(0)}
-.totem-wrap{position:relative;width:200px;height:200px;margin:0 auto 20px}
-.r-name{font-family:'Noto Serif SC',serif;font-size:26px;color:#d0d8ff;letter-spacing:6px;margin-bottom:6px}
-.r-tag{font-family:'Noto Serif SC',serif;font-size:12px;color:#404878;letter-spacing:2px;margin-bottom:24px;line-height:1.9}
-.rsec{width:100%;max-width:480px;margin-bottom:22px;text-align:left}
-.rsec-title{font-size:10px;letter-spacing:3px;color:#2a3468;margin-bottom:10px;border-bottom:1px solid #10142a;padding-bottom:7px}
-.ablock{background:rgba(14,18,40,.7);border:1px solid #141830;border-radius:10px;padding:14px;margin-bottom:8px}
-.alabel{font-size:10px;color:#3a4478;letter-spacing:2px;margin-bottom:5px}
-.atext{font-family:'Noto Serif SC',serif;font-size:12px;color:#6878a0;line-height:1.9}
-.rel-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.rel-card{background:rgba(14,18,40,.6);border:1px solid #141830;border-radius:9px;padding:10px;text-align:center}
-.rel-type{font-size:9px;letter-spacing:2px;color:#2e3868;margin-bottom:3px}
-.rel-name{font-family:'Noto Serif SC',serif;font-size:13px;color:#6070a8;letter-spacing:2px}
-.env-tags{display:flex;flex-wrap:wrap;gap:7px}
-.env-tag{background:rgba(30,40,90,.3);border:1px solid #182048;border-radius:20px;padding:5px 13px;font-size:11px;color:#4a5888;letter-spacing:1px}
-.letter-box{background:rgba(12,15,36,.8);border:1px solid #181e44;border-radius:12px;padding:18px 20px;font-family:'Noto Serif SC',serif;font-size:12px;color:#5868a0;line-height:2.2;position:relative}
-.letter-box::before{content:'"';font-size:36px;color:#181e40;position:absolute;top:6px;left:14px;font-family:serif;line-height:1}
-.share-row{display:flex;gap:10px;margin-top:6px;justify-content:center;flex-wrap:wrap}
-.btn-share{background:rgba(30,50,140,.2);border:1px solid #202e68;color:#505890;font-size:11px;letter-spacing:2px;padding:9px 22px;border-radius:40px;cursor:pointer;transition:all .3s;font-family:'Noto Serif SC',serif}
-.btn-share:hover{background:rgba(50,80,200,.25);color:#8090d0}
-.btn-retry{background:transparent;border:1px solid #181e38;color:#303660;font-size:10px;letter-spacing:2px;padding:7px 22px;border-radius:40px;cursor:pointer;font-family:'Noto Serif SC',serif;margin-top:10px}
-.btn-retry:hover{color:#5060a0;border-color:#282e58}
+#result-screen{justify-content:flex-start;padding:40px 24px}
+.result-reveal{opacity:0;transform:translateY(20px);transition:all .8s ease}
+.result-reveal.show{opacity:1;transform:translateY(0)}
+.totem-canvas-wrap{position:relative;width:220px;height:220px;margin:0 auto 24px}
+#totem-canvas{border-radius:50%}
+.result-name{font-family:'Noto Serif SC',serif;font-size:28px;color:#d0d8ff;letter-spacing:6px;margin-bottom:8px}
+.result-tagline{font-family:'Noto Serif SC',serif;font-size:13px;color:#5a6080;letter-spacing:2px;margin-bottom:28px;line-height:2}
+.result-section{width:100%;max-width:480px;margin-bottom:24px;text-align:left}
+.section-title{font-size:11px;letter-spacing:3px;color:#3a4878;margin-bottom:12px;border-bottom:1px solid #151a30;padding-bottom:8px}
+.radar-wrap{width:100%;display:flex;justify-content:center;margin-bottom:8px}
+.analysis-block{background:rgba(20,25,50,.6);border:1px solid #1a2040;border-radius:12px;padding:16px;margin-bottom:10px}
+.analysis-label{font-size:11px;color:#4a5488;letter-spacing:2px;margin-bottom:6px}
+.analysis-text{font-size:13px;color:#8090b8;line-height:1.9}
+.relations-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.relation-card{background:rgba(20,25,50,.5);border:1px solid #1a2040;border-radius:10px;padding:12px;text-align:center}
+.relation-type{font-size:10px;letter-spacing:2px;color:#3a4878;margin-bottom:4px}
+.relation-name{font-size:14px;color:#7080b8;font-family:'Noto Serif SC',serif;letter-spacing:2px}
+.letter-box{background:rgba(15,18,40,.8);border:1px solid #1e2448;border-radius:12px;padding:20px 24px;font-family:'Noto Serif SC',serif;font-size:13px;color:#6878a8;line-height:2.1;position:relative}
+.letter-box::before{content:'"';font-size:40px;color:#1e2448;position:absolute;top:8px;left:16px;font-family:serif;line-height:1}
+.env-tags{display:flex;flex-wrap:wrap;gap:8px}
+.env-tag{background:rgba(40,50,100,.3);border:1px solid #1e2848;border-radius:20px;padding:6px 14px;font-size:12px;color:#5a6898;letter-spacing:1px}
+.share-row{display:flex;gap:12px;margin-top:8px;justify-content:center}
+.btn-share{background:rgba(40,60,160,.2);border:1px solid #2a3870;color:#6878b8;font-size:12px;letter-spacing:2px;padding:10px 28px;border-radius:40px;cursor:pointer;transition:all .3s;font-family:'Noto Serif SC',serif}
+.btn-share:hover{background:rgba(60,90,200,.3);color:#a0b0e0}
+.btn-retry{background:transparent;border:1px solid #1e2440;color:#3a4060;font-size:11px;letter-spacing:2px;padding:8px 24px;border-radius:40px;cursor:pointer;font-family:'Noto Serif SC',serif}
+.btn-retry:hover{color:#6070a0;border-color:#2e3860}
 </style>
 
-<div id="lj">
-<canvas id="star-bg"></canvas>
+<div id="lj-app">
+  <canvas id="star-bg"></canvas>
 
-<!-- Welcome -->
-<div class="scr on" id="wel-scr">
-  <div class="w-sub sf">灵 境 图 谱</div>
-  <div class="w-title">你是哪一颗<br>还未命名的星</div>
-  <div class="w-poem">
-    有些人，是住在深海的河<br>
-    有些人，是某个傍晚窗台上的光<br>
-    而你，也许是某种<br>还没有名字的存在
-  </div>
-  <div style="font-size:11px;color:#242848;letter-spacing:2px;margin-bottom:28px">28题 · 约12分钟 · 每题多维作答</div>
-  <button class="btn" onclick="startTest()">开始探索 →</button>
-</div>
-
-<!-- Chapter Intro -->
-<div class="scr" id="ch-scr">
-  <div class="ch-icon" id="ch-icon">🌑</div>
-  <div class="ch-name sf" id="ch-name">关于孤独</div>
-  <div class="ch-desc sf" id="ch-desc">当四周安静下来，你内心升起的是什么？</div>
-  <button class="btn" onclick="startChapter()">轻轻走进 →</button>
-</div>
-
-<!-- Quiz -->
-<div class="scr" id="quiz-scr">
-  <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
-  <div class="prog-info">
-    <span class="prog-ch sf" id="prog-ch"></span>
-    <span class="prog-num" id="prog-num"></span>
-  </div>
-  <div class="q-wrap">
-    <div class="q-text sf" id="q-text"></div>
-    <div class="options-list" id="opts-list"></div>
-    <button class="btn btn-next" onclick="nextQ()">继续 →</button>
-  </div>
-</div>
-
-<!-- Loading -->
-<div class="scr" id="load-scr">
-  <svg class="load-star" viewBox="0 0 60 60"><polygon points="30,2 36,22 58,22 41,35 47,56 30,43 13,56 19,35 2,22 24,22" fill="none" stroke="#1e2860" stroke-width="1.5"/><polygon points="30,10 34,22 48,22 37,30 41,43 30,35 19,43 23,30 12,22 26,22" fill="#0e1238" stroke="#2a3878" stroke-width="0.5"/></svg>
-  <div class="load-txt sf" id="load-msg">星图正在浮现……</div>
-</div>
-
-<!-- Result -->
-<div class="scr" id="res-scr">
-  <div class="rv" id="rv1">
-    <div style="font-size:10px;letter-spacing:4px;color:#1e2650;margin-bottom:14px">你的星象图腾</div>
-    <div class="totem-wrap"><canvas id="totem-c" width="200" height="200"></canvas></div>
-    <div class="r-name sf" id="r-name">暗 星</div>
-    <div class="r-tag sf" id="r-tag">你是自己宇宙里最深处的引力</div>
-  </div>
-  <div class="rsec rv" id="rv2" style="transition-delay:.25s">
-    <div class="rsec-title">五维感知图谱</div>
-    <div style="display:flex;justify-content:center"><canvas id="radar-c" width="300" height="260"></canvas></div>
-  </div>
-  <div class="rsec rv" id="rv3" style="transition-delay:.5s">
-    <div class="rsec-title">内心流动方式</div>
-    <div class="ablock"><div class="alabel">情绪运行</div><div class="atext sf" id="r-emo"></div></div>
-    <div class="ablock"><div class="alabel">边界感知</div><div class="atext sf" id="r-bnd"></div></div>
-    <div class="ablock"><div class="alabel">内驱特质</div><div class="atext sf" id="r-drv"></div></div>
-  </div>
-  <div class="rsec rv" id="rv4" style="transition-delay:.75s">
-    <div class="rsec-title">星象关系</div>
-    <div class="rel-grid" id="r-rels"></div>
-  </div>
-  <div class="rsec rv" id="rv5" style="transition-delay:.95s">
-    <div class="rsec-title">适合你的场域</div>
-    <div class="env-tags" id="r-envs"></div>
-  </div>
-  <div class="rsec rv" id="rv6" style="transition-delay:1.15s">
-    <div class="rsec-title">写给你的话</div>
-    <div class="letter-box sf" id="r-letter"></div>
-  </div>
-  <div class="rv" id="rv7" style="transition-delay:1.35s;margin-top:20px">
-    <div class="share-row">
-      <button class="btn-share" onclick="sendPrompt('我完成了灵境图谱测试，结果是「'+curRes.name+'」，请帮我深度解读这个人格的隐藏特质')">深度解读 ↗</button>
-      <button class="btn-share" onclick="sendPrompt('帮我生成一段适合发朋友圈的文案，关于灵境图谱人格测试结果「'+curRes.name+'」：'+curRes.tag)">生成分享文案 ↗</button>
+  <!-- Welcome -->
+  <div class="screen active" id="welcome-screen">
+    <div class="welcome-sub serif">灵 境 图 谱</div>
+    <div class="welcome-title">你是哪一颗<br>还未命名的星</div>
+    <div class="welcome-poem">
+      有些人，是住在深海的河<br>
+      有些人，是某个傍晚窗台上的光<br>
+      而你，也许是某种<br>还没有名字的存在
     </div>
-    <div><button class="btn-retry" onclick="restartTest()">重新探索</button></div>
+    <div style="font-size:12px;color:#2e3460;letter-spacing:2px;margin-bottom:32px">28题 · 约12分钟 · 深度探索</div>
+    <button class="btn-start" onclick="startTest()">开始探索 →</button>
   </div>
-</div>
+
+  <!-- Chapter Intro -->
+  <div class="screen" id="chapter-screen">
+    <div class="chapter-icon" id="ch-icon">🌊</div>
+    <div class="chapter-name serif" id="ch-name">关于孤独</div>
+    <div class="chapter-desc serif" id="ch-desc">当四周安静下来，你内心升起的是什么？</div>
+    <button class="btn-go" onclick="startChapter()">轻轻走进 →</button>
+  </div>
+
+  <!-- Quiz -->
+  <div class="screen" id="quiz-screen">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+    <div class="q-chapter serif" id="q-chapter-label"></div>
+    <div class="q-number" id="q-number-label"></div>
+    <div class="q-text serif" id="q-text">题目加载中</div>
+    <div class="slider-wrap">
+      <div class="slider-labels"><span>完全不像我</span><span>完全像我</span></div>
+      <input type="range" min="1" max="5" step="1" value="3" id="main-slider" oninput="updateSlider(this)">
+    </div>
+    <div class="slider-val" id="slider-label">有时如此</div>
+    <button class="btn-next" onclick="nextQuestion()">继续 →</button>
+  </div>
+
+  <!-- Loading -->
+  <div class="screen" id="loading-screen">
+    <svg class="loading-star" viewBox="0 0 60 60" fill="none">
+      <polygon points="30,2 36,22 58,22 41,35 47,56 30,43 13,56 19,35 2,22 24,22" fill="none" stroke="#2a3880" stroke-width="1.5"/>
+      <polygon points="30,10 34,22 48,22 37,30 41,43 30,35 19,43 23,30 12,22 26,22" fill="#1a2050" stroke="#3a4890" stroke-width="0.5"/>
+    </svg>
+    <div class="loading-text serif" id="loading-msg">星图正在浮现……</div>
+  </div>
+
+  <!-- Result -->
+  <div class="screen" id="result-screen">
+    <div class="result-reveal" id="rr1">
+      <div class="result-sub serif" style="font-size:11px;letter-spacing:4px;color:#2e3860;margin-bottom:16px">你的星象图腾</div>
+      <div class="totem-canvas-wrap">
+        <canvas id="totem-canvas" width="220" height="220"></canvas>
+      </div>
+      <div class="result-name serif" id="r-name">暗 星</div>
+      <div class="result-tagline serif" id="r-tagline">你是自己宇宙里最深处的引力</div>
+    </div>
+
+    <div class="result-section result-reveal" id="rr2" style="transition-delay:.3s">
+      <div class="section-title">五维感知图谱</div>
+      <div class="radar-wrap"><canvas id="radar-canvas" width="300" height="260" role="img" aria-label="五维人格雷达图"></canvas></div>
+    </div>
+
+    <div class="result-section result-reveal" id="rr3" style="transition-delay:.6s">
+      <div class="section-title">内心流动方式</div>
+      <div class="analysis-block">
+        <div class="analysis-label">情绪运行</div>
+        <div class="analysis-text serif" id="r-emotion"></div>
+      </div>
+      <div class="analysis-block">
+        <div class="analysis-label">边界感知</div>
+        <div class="analysis-text serif" id="r-boundary"></div>
+      </div>
+      <div class="analysis-block">
+        <div class="analysis-label">内驱特质</div>
+        <div class="analysis-text serif" id="r-drive"></div>
+      </div>
+    </div>
+
+    <div class="result-section result-reveal" id="rr4" style="transition-delay:.9s">
+      <div class="section-title">星象关系</div>
+      <div class="relations-grid" id="r-relations"></div>
+    </div>
+
+    <div class="result-section result-reveal" id="rr5" style="transition-delay:1.1s">
+      <div class="section-title">适合你的场域</div>
+      <div class="env-tags" id="r-envs"></div>
+    </div>
+
+    <div class="result-section result-reveal" id="rr6" style="transition-delay:1.3s">
+      <div class="section-title">写给你的话</div>
+      <div class="letter-box serif" id="r-letter"></div>
+    </div>
+
+    <div class="result-reveal" id="rr7" style="transition-delay:1.5s;margin-top:24px">
+      <div class="share-row">
+        <button class="btn-share" onclick="sendPrompt('我完成了灵境图谱测试，结果是「' + currentResult.name + '」，请帮我分析这个结果更深层的含义')">深度解读 ↗</button>
+        <button class="btn-share" onclick="sendPrompt('帮我生成一段分享文案，适合发朋友圈，关于灵境图谱测试结果「' + currentResult.name + '」')">生成分享文案 ↗</button>
+      </div>
+      <div style="margin-top:16px"><button class="btn-retry" onclick="restartTest()">重新探索</button></div>
+    </div>
+  </div>
 </div>
 
 <script>
-// ── Data ────────────────────────────────────────────────────────────
-const CHAPTERS=[
-  {name:'关于孤独',icon:'🌑',desc:'当四周安静下来，你内心升起的是什么？'},
-  {name:'关于关系',icon:'🌊',desc:'有些人靠近，有些人离开——你是岸，还是潮？'},
-  {name:'关于自我',icon:'🌿',desc:'镜子里，你最常看见的是谁？'},
-  {name:'关于行动',icon:'🔥',desc:'当世界向你发出召唤，你如何回应？'},
-  {name:'关于感知',icon:'✨',desc:'你用哪种感官，最深地触碰这个世界？'},
+const CHAPTERS = [
+  {name:'关于孤独',icon:'🌑',desc:'当四周安静下来，你内心升起的是什么？',color:'#1a2050'},
+  {name:'关于关系',icon:'🌊',desc:'有些人靠近，有些人离开——你是岸，还是潮？',color:'#0f1a30'},
+  {name:'关于自我',icon:'🌿',desc:'镜子里，你最常看见的是谁？',color:'#0f1a20'},
+  {name:'关于行动',icon:'🔥',desc:'当世界向你发出召唤，你如何回应？',color:'#1a1020'},
+  {name:'关于感知',icon:'✨',desc:'你用哪种感官，最深地触碰这个世界？',color:'#0a0e1a'},
 ];
 
-// Each question has: ch(chapter idx), dim(scoring dimension), text, opts([{label,lo,hi,dim,weight}])
-const QS=[
-  // ── 孤独 ──
-  {ch:0,text:'一个人走在夜里，路灯把你的影子拉得很长。\n此刻，你的内心更接近……',
-   opts:[
-    {l:'感到一种辽阔，像世界暂时只属于自己',lo:'偶尔如此',hi:'就是这样',dim:'lonely',w:1},
-    {l:'有点空洞，想给谁发一条消息',lo:'几乎不会',hi:'常常如此',dim:'relation',w:-1},
-    {l:'开始在脑子里整理今天发生的事',lo:'不太会',hi:'控制不住',dim:'self',w:1},
-  ]},
-  {ch:0,text:'雨天的下午，你一个人在家，什么都不用做。\n你会……',
-   opts:[
-    {l:'享受这种悄然，感到被充电',lo:'很难做到',hi:'简直是福气',dim:'lonely',w:1},
-    {l:'开始想找人说话，哪怕随便聊聊',lo:'不太需要',hi:'忍不住',dim:'relation',w:-1},
-    {l:'拿出一件放了很久的事开始做',lo:'不太会',hi:'自然而然',dim:'drive',w:1},
-  ]},
-  {ch:0,text:'当一段关系突然安静下来，对方不再回消息。\n你更多感到的是……',
-   opts:[
-    {l:'焦虑，反复看已发出的消息找原因',lo:'几乎不会',hi:'非常像我',dim:'relation',w:-1},
-    {l:'给彼此留空间，也许只是都很忙',lo:'说服不了自己',hi:'真的这样想',dim:'lonely',w:1},
-    {l:'开始检讨自己是否说错了什么',lo:'不会这样',hi:'总是如此',dim:'self',w:-1},
-  ]},
-  {ch:0,text:'深夜，你突然想起一个很久没联系的人。\n你……',
-   opts:[
-    {l:'发一条消息，哪怕没有下文',lo:'不太会',hi:'会的',dim:'relation',w:1},
-    {l:'把这份想念放在心里，不打扰',lo:'做不到',hi:'习惯如此',dim:'lonely',w:1},
-    {l:'打开对话框又关掉，纠结很久',lo:'很少',hi:'经常',dim:'self',w:-1},
-  ]},
-  {ch:0,text:'你觉得自己的孤独，更多来自……',
-   opts:[
-    {l:'很难被人真正理解，说了也没用',lo:'偶尔这样想',hi:'深有同感',dim:'lonely',w:1},
-    {l:'太在意某些人，而他们不在意你',lo:'不太是',hi:'确实如此',dim:'relation',w:-1},
-    {l:'自己要求太高，难以满足',lo:'不太像我',hi:'就是我',dim:'self',w:-1},
-  ]},
-  {ch:0,text:'如果孤独是一扇门，你更多时候……',
-   opts:[
-    {l:'把它关上，独自待在里面',lo:'不太会',hi:'常常如此',dim:'lonely',
+const QUESTIONS = [
+  // 孤独章
+  {ch:0,dim:'lonely',text:'一个人走在夜里，路灯把影子拉得很长。\n你感到的，更多是……',lo:'压迫与不安',hi:'辽阔与自由'},
+  {ch:0,dim:'lonely',text:'雨天的午后，你窝在房间里独处。\n这种时刻，你觉得……',lo:'有些空洞，想被填满',hi:'刚刚好，是充电'},
+  {ch:0,dim:'lonely',text:'当一段关系突然静止，对方不再回消息。\n你内心最先升起的，是……',lo:'焦虑，反复检查',hi:'默默接受，给彼此空间'},
+  {ch:0,dim:'lonely',text:'深夜，你突然想起一个很久没联系的人。\n你会……',lo:'压下去，继续睡',hi:'发一条消息，哪怕石沉大海'},
+  {ch:0,dim:'lonely',text:'你觉得自己内心深处，有一块地方……',lo:'需要被人看见',hi:'只属于自己，不想被打扰'},
+  {ch:0,dim:'lonely',text:'如果孤独是一种天气，你认为自己……',lo:'很少遇见它',hi:'住在它里面'},
+  // 关系章
+  {ch:1,dim:'relation',text:'朋友突然说"最近有点不想说话"。\n你的第一反应是……',lo:'担心，想立刻了解情况',hi:'理解，给他安静的空间'},
+  {ch:1,dim:'relation',text:'有人越过了你的边界，说了不该说的话。\n你通常……',lo:'忍了，内心积累着',hi:'温和但清晰地说出来'},
+  {ch:1,dim:'relation',text:'你更容易在哪种关系中感到被滋养？',lo:'热闹的聚会，多人交流',hi:'一对一，深夜长谈'},
+  {ch:1,dim:'relation',text:'对于"已读不回"这件事，你……',lo:'几乎不会这样对别人',hi:'有时候需要时间才能回复'},
+  {ch:1,dim:'relation',text:'当有人需要帮助，你……',lo:'等对方开口再出手',hi:'提前感知，主动靠近'},
+  {ch:1,dim:'relation',text:'你觉得维持一段关系，最消耗你的是……',lo:'不断迁就对方的节奏',hi:'担心自己还不够好'},
+  // 自我章
+  {ch:2,dim:'self',text:'对着镜子，你最常批评自己的……',lo:'外在与形象',hi:'内在与价值感'},
+  {ch:2,dim:'self',text:'"做自己"这件事，对你来说……',lo:'需要勇气，有时很难',hi:'是默认状态，几乎不费力'},
+  {ch:2,dim:'self',text:'当你做出一个决定，你更相信……',lo:'逻辑与分析',hi:'直觉与感受'},
+  {ch:2,dim:'self',text:'如果别人对你的评价和你对自己的认知不同，你……',lo:'容易被影响，开始怀疑',hi:'会听，但最终相信自己'},
+  {ch:2,dim:'self',text:'你觉得你最真实的一面，被多少人看见过？',lo:'几乎没有人',hi:'有那么一两个人'},
+  {ch:2,dim:'self',text:'你对自己最大的温柔，是……',lo:'允许自己偶尔软弱',hi:'坚持做自己认为对的事'},
+  // 行动章
+  {ch:3,dim:'drive',text:'面对一件还没准备好的事，你会……',lo:'等到万全再出发',hi:'先迈出去，路上再调整'},
+  {ch:3,dim:'drive',text:'当你真的在乎一件事，你的状态是……',lo:'反复焦虑，难以入睡',hi:'安静专注，进入心流'},
+  {ch:3,dim:'drive',text:'你的行动力，更多来自……',lo:'外部压力与截止日期',hi:'内心某种燃烧的必要感'},
+  {ch:3,dim:'drive',text:'放弃一件坚持了很久的事，你……',lo:'很难，会挣扎很长时间',hi:'会接受，及时止损'},
+  // 感知章
+  {ch:4,dim:'sense',text:'走在一条陌生的街道，你最先注意到……',lo:'路标与方向，理性导航',hi:'光影与气味，感官先行'},
+  {ch:4,dim:'sense',text:'一首歌让你哭了，你觉得是因为……',lo:'歌词说中了什么',hi:'某种说不清的情绪共鸣'},
+  {ch:4,dim:'sense',text:'你觉得自己对"美"的感知……',lo:'需要时间慢慢欣赏',hi:'瞬间就会被击中'},
+  {ch:4,dim:'sense',text:'看到天空的颜色突然变了，你……',lo:'拍下来，觉得挺好看',hi:'站在那里，心里涌出什么'},
+  {ch:4,dim:'sense',text:'你认为自己对这个世界的好奇，是……',lo:'有边界的，集中在某几个领域',hi:'漫溢的，什么都想探一探'},
+  {ch:4,dim:'sense',text:'当直觉和现实相悖，你……',lo:'信现实，调整判断',hi:'信直觉，哪怕没有证据'},
+];
+
+const RESULTS = [
+  {
+    name:'暗 星',tagline:'你是自己宇宙里最深处的引力',
+    color:'#2a2060',color2:'#6050c0',
+    emotion:'你的情绪如同深海潮汐，表面平静，内里波涛。你很少即时表达，但每一个感受都会在内心认真地活一遍。',
+    boundary:'你的边界不是墙，是一片雾。别人很难精准判断你的界限，而你自己，也常在"要不要说"之间反复。',
+    drive:'你被内在的某种"必须弄清楚"所驱动。不是野心，是一种安静的执拗——不明白就睡不着。',
+    relations:[{type:'共鸣星象',name:'晨雾'},{type:'互补星象',name:'熔岩心'},{type:'相遇星象',name:'织梦者'},{type:'相警星象',name:'候鸟'}],
+    envs:['深夜的书桌','雨天的咖啡馆','安静的美术馆','一个人的散步'],
+    letter:'你不需要发光才算存在。有些星，亮度低，引力大——整个星系的轨迹，悄悄被你牵引着。'
+  },
+  {
+    name:'晨 雾',tagline:'你是黎明前那段还没被命名的光',
+    color:'#102040',color2:'#4080b0',
+    emotion:'你的情绪轻盈而绵延，像晨雾一样弥漫在空气里，你自己有时都说不清它从哪来、往哪去。',
+    boundary:'你的边界柔软、有弹性。你允许别人靠近，但内心有一个地方，始终留给自己。',
+    drive:'你被"想象某种更好的可能"所驱动。不是不满足，是天生对未知怀有温柔的期待。',
+    relations:[{type:'共鸣星象',name:'暗星'},{type:'互补星象',name:'候鸟'},{type:'相遇星象',name:'熔岩心'},{type:'相警星象',name:'织梦者'}],
+    envs:['清晨的窗边','植物繁茂的角落','轻音乐的下午','没有目的的散步'],
+    letter:'你不是迷失，你只是还没到达。晨雾不是遮蔽——它是天空在练习怎么变蓝。'
+  },
+  {
+    name:'熔岩心',tagline:'你用温度定义存在，用燃烧证明真实',
+    color:'#2a0e08',color2:'#c04020',
+    emotion:'你的情绪来得猛烈，但你学会了隔热。外表冷静，内里是一种持续燃烧的低温岩浆。',
+    boundary:'你的边界清晰，甚至有时过于清晰。你知道什么是不可触碰的，并且会守护它。',
+    drive:'你被"把一件事做到极致"所驱动。不愿意做表面文章，宁愿少做，也要做得真实。',
+    relations:[{type:'共鸣星象',name:'织梦者'},{type:'互补星象',name:'晨雾'},{type:'相遇星象',name:'暗星'},{type:'相警星象',name:'候鸟'}],
+    envs:['安静的工作室','一个人的厨房','深夜的创作','有明确目标的旅行'],
+    letter:'你不是易怒，你只是认真。那些燃烧的地方，是你真正在乎的地方的地图。'
+  },
+  {
+    name:'候 鸟',tagline:'你总知道什么时候该飞，什么时候该落',
+    color:'#0a1a10',color2:'#40a060',
+    emotion:'你的情绪有很强的适应性——你善于在不同环境中调节自己的状态，但有时会忘记问自己真正的感受。',
+    boundary:'你的边界灵活，跟随关系和场合调整。这是智慧，也偶尔让你感到疲惫。',
+    drive:'你被"流动与变化"所驱动。停滞对你来说比失败更难受，你需要感到自己在移动。',
+    relations:[{type:'共鸣星象',name:'晨雾'},{type:'互补星象',name:'暗星'},{type:'相遇星象',name:'熔岩心'},{type:'相警星象',name:'织梦者'}],
+    envs:['陌生的城市','流动的工作空间','有窗的交通工具','季节交替的时刻'],
+    letter:'你不是不忠诚，你只是需要天空。候鸟不是因为逃离才飞，是因为知道春天在哪里。'
+  },
+  {
+    name:'织梦者',tagline:'你把生活里的碎片，织成别人看不见的锦',
+    color:'#1a1030',color2:'#8060c0',
+    emotion:'你的情绪细腻且有层次。你会为一件小事感动很久，也会因为别人注意不到的细节而黯然。',
+    boundary:'你的边界半透明——你给了别人很多，但留给自己的，比别人以为的少。',
+    drive:'你被"创造与意义"所驱动。不只是做事，而是要在里面放入某种只有你才懂的隐喻。',
+    relations:[{type:'共鸣星象',name:'熔岩心'},{type:'互补星象',name:'暗星'},{type:'相遇星象',name:'候鸟'},{type:'相警星象',name:'晨雾'}],
+    envs:['旧书堆里的角落','有故事的老街','安静的创作空间','一个人看展的下午'],
+    letter:'你不是想太多，你只是看见了别人没看见的线。把这些线编起来，就是你的礼物。'
+  }
+];
+
+const SLIDER_LABELS = ['完全不像我','更多不是','有时如此','更多是的','完全像我'];
+
+let currentChapter = -1;
+let currentQIndex = 0;
+let answers = {};
+let currentResult = null;
+
+function initStars() {
+  const canvas = document.getElementById('star-bg');
+  const ctx = canvas.getContext('2d');
+  const app = document.getElementById('lj-app');
+  canvas.width = app.offsetWidth || 680;
+  canvas.height = Math.max(app.offsetHeight, 600);
+  const stars = [];
+  for(let i=0;i<120;i++) {
+    stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.2+0.2,o:Math.random()*0.4+0.05,speed:Math.random()*0.3+0.1});
+  }
+  function draw() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    stars.forEach(s=>{
+      s.o += Math.sin(Date.now()*0.001*s.speed)*0.005;
+      s.o = Math.max(0.02,Math.min(0.5,s.o));
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(180,190,255,${s.o})`;
+      ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function startTest() {
+  currentChapter = -1;
+  currentQIndex = 0;
+  answers = {};
+  showNextChapter();
+}
+
+function showNextChapter() {
+  currentChapter++;
+  if(currentChapter >= CHAPTERS.length) { showLoading(); return; }
+  const ch = CHAPTERS[currentChapter];
+  document.getElementById('ch-icon').textContent = ch.icon;
+  document.getElementById('ch-name').textContent = ch.name;
+  document.getElementById('ch-desc').textContent = ch.desc;
+  showScreen('chapter-screen');
+}
+
+function startChapter() {
+  const firstQ = QUESTIONS.findIndex(q=>q.ch===currentChapter);
+  if(firstQ>=0) { currentQIndex = firstQ; showQuestion(); }
+}
+
+function showQuestion() {
+  const q = QUESTIONS[currentQIndex];
+  const ch = CHAPTERS[q.ch];
+  const total = QUESTIONS.length;
+  document.getElementById('progress-fill').style.width = ((currentQIndex/total)*100)+'%';
+  document.getElementById('q-chapter-label').textContent = ch.name;
+  document.getElementById('q-number-label').textContent = (currentQIndex+1) + ' / ' + total;
+  document.getElementById('q-text').textContent = q.text;
+  const saved = answers[currentQIndex] || 3;
+  const slider = document.getElementById('main-slider');
+  slider.value = saved;
+  slider.style.setProperty('--val', ((saved-1)/4*100)+'%');
+  document.getElementById('slider-label').textContent = SLIDER_LABELS[saved-1];
+  showScreen('quiz-screen');
+}
+
+function updateSlider(el) {
+  const v = parseInt(el.value);
+  el.style.setProperty('--val',((v-1)/4*100)+'%');
+  document.getElementById('slider-label').textContent = SLIDER_LABELS[v-1];
+  answers[currentQIndex] = v;
+}
+
+function nextQuestion() {
+  const slider = document.getElementById('main-slider');
+  answers[currentQIndex] = parseInt(slider.value);
+  const nextIdx = currentQIndex + 1;
+  if(nextIdx < QUESTIONS.length) {
+    const nextQ = QUESTIONS[nextIdx];
+    if(nextQ.ch !== QUESTIONS[currentQIndex].ch) {
+      currentQIndex = nextIdx;
+      showNextChapterTransition();
+    } else {
+      currentQIndex = nextIdx;
+      showQuestion();
+    }
+  } else {
+    showLoading();
+  }
+}
+
+function showNextChapterTransition() {
+  currentChapter = QUESTIONS[currentQIndex].ch;
+  const ch = CHAPTERS[currentChapter];
+  document.getElementById('ch-icon').textContent = ch.icon;
+  document.getElementById('ch-name').textContent = ch.name;
+  document.getElementById('ch-desc').textContent = ch.desc;
+  showScreen('chapter-screen');
+}
+
+function showLoading() {
+  showScreen('loading-screen');
+  const msgs = ['星图正在浮现……','解析你的情绪纹路……','寻找你的星象名字……','就快好了……'];
+  let i=0;
+  const el = document.getElementById('loading-msg');
+  const iv = setInterval(()=>{el.textContent=msgs[i%msgs.length];i++;},800);
+  setTimeout(()=>{clearInterval(iv);computeResult();},3200);
+}
+
+function computeResult() {
+  const scores = {lonely:0,relation:0,self:0,drive:0,sense:0};
+  const counts = {lonely:0,relation:0,self:0,drive:0,sense:0};
+  QUESTIONS.forEach((q,i)=>{
+    const v = answers[i]||3;
+    scores[q.dim]+=v; counts[q.dim]++;
+  });
+  const dims = {};
+  Object.keys(scores).forEach(k=>dims[k]=scores[k]/counts[k]);
+  // pick result by dominant traits
+  const idx = Math.floor((dims.lonely*0.3+dims.self*0.4+dims.sense*0.3-1)/4*4.99);
+  currentResult = RESULTS[Math.max(0,Math.min(4,idx))];
+  showResult(dims);
+}
+
+function showResult(dims) {
+  showScreen('result-screen');
+  document.getElementById('r-name').textContent = currentResult.name;
+  document.getElementById('r-tagline').textContent = currentResult.tagline;
+  document.getElementById('r-emotion').textContent = currentResult.emotion;
+  document.getElementById('r-boundary').textContent = currentResult.boundary;
+  document.getElementById('r-drive').textContent = currentResult.drive;
+  document.getElementById('r-letter').textContent = currentResult.letter;
+
+  // relations
+  const rg = document.getElementById('r-relations');
+  rg.innerHTML = currentResult.relations.map(r=>`<div class="relation-card"><div class="relation-type">${r.type}</div><div class="relation-name serif">${r.name}</div></div>`).join('');
+
+  // envs
+  const eg = document.getElementById('r-envs');
+  eg.innerHTML = currentResult.envs.map(e=>`<div class="env-tag">${e}</div>`).join('');
+
+  drawTotem();
+  drawRadar(dims);
+
+  setTimeout(()=>{
+    document.querySelectorAll('.result-reveal').forEach((el,i)=>{
+      setTimeout(()=>el.classList.add('show'),i*150);
+    });
+  },100);
+}
+
+function drawTotem() {
+  const canvas = document.getElementById('totem-canvas');
+  const ctx = canvas.getContext('2d');
+  const cx=110,cy=110,r=100;
+  ctx.clearRect(0,0,220,220);
+
+  // bg circle
+  const grad = ctx.createRadialGradient(cx,cy,10,cx,cy,r);
+  grad.addColorStop(0,currentResult.color2+'33');
+  grad.addColorStop(1,'#07091a');
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.fillStyle=grad; ctx.fill();
+  ctx.strokeStyle=currentResult.color2+'44'; ctx.lineWidth=1; ctx.stroke();
+
+  // geometric pattern based on result index
+  const ri = RESULTS.indexOf(currentResult);
+  ctx.save(); ctx.translate(cx,cy);
+  for(let ring=0;ring<3;ring++) {
+    const nr = 5+ring*2;
+    const rr = 30+ring*28;
+    for(let i=0;i<nr;i++) {
+      const a = (i/nr)*Math.PI*2 - Math.PI/2;
+      const x = Math.cos(a)*rr, y = Math.sin(a)*rr;
+      ctx.beginPath(); ctx.arc(x,y,1.5+ring*0.5,0,Math.PI*2);
+      ctx.fillStyle=currentResult.color2+(ring===0?'ff':ring===1?'aa':'55');
+      ctx.fill();
+      if(ring<2) {
+        const a2=(( i+1)/nr)*Math.PI*2-Math.PI/2;
+        const x2=Math.cos(a2)*rr,y2=Math.sin(a2)*rr;
+        ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x2,y2);
+        ctx.strokeStyle=currentResult.color2+'22'; ctx.lineWidth=0.5; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(x,y);
+        ctx.strokeStyle=currentResult.color2+'18'; ctx.lineWidth=0.5; ctx.stroke();
+      }
+    }
+  }
+  // center star
+  for(let i=0;i<5;i++) {
+    const a=i/5*Math.PI*2-Math.PI/2;
+    const a2=(i+0.5)/5*Math.PI*2-Math.PI/2;
+    ctx.beginPath();
+    ctx.moveTo(0,0);
+    ctx.lineTo(Math.cos(a)*18,Math.sin(a)*18);
+    ctx.lineTo(Math.cos(a2)*8,Math.sin(a2)*8);
+    ctx.closePath();
+    ctx.fillStyle=currentResult.color2+'cc'; ctx.fill();
+  }
+  ctx.restore();
+
+  // floating particles animation
+  const particles=[];
+  for(let i=0;i<25;i++) particles.push({a:Math.random()*Math.PI*2,r:Math.random()*90+10,speed:Math.random()*0.003+0.001,size:Math.random()*1.5+0.3,o:Math.random()});
+  function animTotem() {
+    ctx.clearRect(0,0,220,220);
+    const g2=ctx.createRadialGradient(cx,cy,10,cx,cy,r);
+    g2.addColorStop(0,currentResult.color2+'22'); g2.addColorStop(1,'#07091a');
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.fillStyle=g2; ctx.fill();
+    ctx.strokeStyle=currentResult.color2+'33'; ctx.lineWidth=1; ctx.stroke();
+    ctx.save(); ctx.translate(cx,cy);
+    for(let ring=0;ring<3;ring++) {
+      const nr=5+ring*2,rr=30+ring*28;
+      for(let i=0;i<nr;i++) {
+        const a=(i/nr)*Math.PI*2-Math.PI/2;
+        const x=Math.cos(a)*rr,y=Math.sin(a)*rr;
+        ctx.beginPath(); ctx.arc(x,y,1.5+ring*0.5,0,Math.PI*2);
+        ctx.fillStyle=currentResult.color2+(ring===0?'ff':ring===1?'aa':'55'); ctx.fill();
+        if(ring<2){
+          const a2=((i+1)/nr)*Math.PI*2-Math.PI/2;
+          const x2=Math.cos(a2)*rr,y2=Math.sin(a2)*rr;
+          ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x2,y2);
+          ctx.strokeStyle=currentResult.color2+'22'; ctx.lineWidth=0.5; ctx.stroke();
+        }
+      }
+    }
+    for(let i=0;i<5;i++){
+      const a=i/5*Math.PI*2-Math.PI/2,a2=(i+0.5)/5*Math.PI*2-Math.PI/2;
+      ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(Math.cos(a)*18,Math.sin(a)*18); ctx.lineTo(Math.cos(a2)*8,Math.sin(a2)*8); ctx.closePath();
+      ctx.fillStyle=currentResult.color2+'cc'; ctx.fill();
+    }
+    particles.forEach(p=>{
+      p.a+=p.speed; p.o=0.3+Math.sin(p.a*3)*0.3;
+      const px=Math.cos(p.a)*p.r,py=Math.sin(p.a)*p.r;
+      ctx.beginPath(); ctx.arc(px,py,p.size,0,Math.PI*2);
+      ctx.fillStyle=`rgba(200,210,255,${p.o})`; ctx.fill();
+    });
+    ctx.restore();
+    requestAnimationFrame(animTotem);
+  }
+  animTotem();
+}
+
+function drawRadar(dims) {
+  const canvas = document.getElementById('radar-canvas');
+  const ctx = canvas.getContext('2d');
+  const cx=150,cy=130,r=100;
+  const labels=['孤独感知','关系边界','自我认知','内驱力','世界感知'];
+  const keys=['lonely','relation','self','drive','sense'];
+  const vals=keys.map(k=>((dims[k]||3)-1)/4);
+  ctx.clearRect(0,0,300,260);
+
+  // grid
+  for(let g=1;g<=5;g++) {
+    ctx.beginPath();
+    for(let i=0;i<5;i++) {
+      const a=i/5*Math.PI*2-Math.PI/2;
+      const x=cx+Math.cos(a)*(r*g/5),y=cy+Math.sin(a)*(r*g/5);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath(); ctx.strokeStyle='#1a2040'; ctx.lineWidth=0.5; ctx.stroke();
+  }
+  for(let i=0;i<5;i++) {
+    const a=i/5*Math.PI*2-Math.PI/2;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+Math.cos(a)*r,cy+Math.sin(a)*r);
+    ctx.strokeStyle='#1a2040'; ctx.lineWidth=0.5; ctx.stroke();
+  }
+
+  // data
+  ctx.beginPath();
+  vals.forEach((v,i)=>{
+    const a=i/5*Math.PI*2-Math.PI/2;
+    const x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle=currentResult.color2+'30'; ctx.fill();
+  ctx.strokeStyle=currentResult.color2+'aa'; ctx.lineWidth=1.5; ctx.stroke();
+
+  // dots + labels
+  vals.forEach((v,i)=>{
+    const a=i/5*Math.PI*2-Math.PI/2;
+    const x=cx+Math.cos(a)*r*v,y=cy+Math.sin(a)*r*v;
+    ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2);
+    ctx.fillStyle=currentResult.color2; ctx.fill();
+    const lx=cx+Math.cos(a)*(r+22),ly=cy+Math.sin(a)*(r+22);
+    ctx.fillStyle='#4a5488'; ctx.font='11px Noto Sans SC,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(labels[i],lx,ly);
+  });
+}
+
+function restartTest() {
+  currentChapter=-1; currentQIndex=0; answers={}; currentResult=null;
+  startTest();
+}
+
+initStars();
+</script>
